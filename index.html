@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BMI Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+  <h1>Health Companion</h1>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="calc">Calculator</button>
+    <button class="tab-btn" data-tab="workout">Workout</button>
+    <button class="tab-btn" data-tab="assistant">Assistant</button>
+  </div>
+
+  <!-- CALCULATOR TAB -->
+  <div class="tab-panel active" id="tab-calc">
+    <div class="unit-toggle">
+      <button class="unit-btn active" id="unitMetric">kg / cm</button>
+      <button class="unit-btn" id="unitImperial">lb / in</button>
+    </div>
+
+    <label for="weight" id="weightLabel">Weight (kg)</label>
+    <input type="number" id="weight" placeholder="e.g. 70">
+
+    <label for="height" id="heightLabel">Height (cm)</label>
+    <input type="number" id="height" placeholder="e.g. 170">
+
+    <div class="btn-row">
+      <button id="calculateBtn">Calculate BMI</button>
+      <button id="resetBtn" class="reset-btn">Reset</button>
+    </div>
+
+    <div id="resultBox" class="result-box hidden">
+      <div class="bmi-number" id="bmiNumber">0</div>
+      <div class="bmi-category" id="bmiCategory"></div>
+
+      <div class="gauge">
+        <div class="gauge-marker" id="gaugeMarker"></div>
+      </div>
+
+      <div class="gauge-labels">
+        <span>Under</span>
+        <span>Normal</span>
+        <span>Over</span>
+        <span>Obese</span>
+      </div>
+
+      <p class="tip" id="tip"></p>
+    </div>
+  </div>
+
+  <!-- WORKOUT TAB -->
+  <div class="tab-panel" id="tab-workout">
+    <h3>Choose your goal</h3>
+    <div class="goal-row">
+      <button class="goal-btn" data-goal="lose">Lose Weight</button>
+      <button class="goal-btn" data-goal="maintain">Maintain</button>
+      <button class="goal-btn" data-goal="build">Build Muscle</button>
+    </div>
+    <div id="workoutResult" class="workout-result">
+      <p class="empty-state">Calculate your BMI first, then pick a goal above to get a routine.</p>
+    </div>
+  </div>
+
+  <!-- ASSISTANT TAB -->
+  <div class="tab-panel" id="tab-assistant">
+    <p class="disclaimer">General wellness info only — not medical advice. Always consult a healthcare provider for personal concerns.</p>
+    <div id="chatLog" class="chat-log"></div>
+    <div class="question-row">
+      <button class="q-btn" data-q="whatIsBmi">What is BMI?</button>
+      <button class="q-btn" data-q="healthyBmi">Is my BMI healthy?</button>
+      <button class="q-btn" data-q="eatWell">What should I eat?</button>
+      <button class="q-btn" data-q="seeDoctor">When should I see a doctor?</button>
+      <button class="q-btn" data-q="findDoctor">Find a doctor near me</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
